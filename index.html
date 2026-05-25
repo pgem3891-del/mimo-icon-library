@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icon Library - Searchable Icon Browser</title>
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --primary-light: #d1fae5;
+            --bg: #0a0f0d;
+            --surface: #111916;
+            --surface-hover: #1a2520;
+            --text: #f1f5f9;
+            --text-muted: #64748b;
+            --border: #1e3a2f;
+            --accent-1: #34d399;
+            --accent-2: #6ee7b7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            grid-template-rows: auto 1fr;
+            height: 100vh;
+            gap: 1px;
+            background: var(--border);
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            background: var(--surface);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-1) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 2rem;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.25rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            padding: 0.625rem 1.25rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+        }
+
+        .sidebar {
+            background: var(--surface);
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .sidebar-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .category-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .category-item {
+            padding: 0.75rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .category-item:hover {
+            border-color: var(--primary);
+            background: var(--surface-hover);
+        }
+
+        .category-item.active {
+            border-color: var(--primary);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .category-icon {
+            font-size: 1.25rem;
+        }
+
+        .category-name {
+            flex: 1;
+            font-size: 0.875rem;
+        }
+
+        .category-count {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: var(--surface);
+            padding: 0.125rem 0.5rem;
+            border-radius: 10px;
+        }
+
+        .main-content {
+            background: var(--bg);
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .result-count {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .result-count span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .view-btn {
+            padding: 0.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .view-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+
+        .icon-grid.list-view {
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+        }
+
+        .icon-card {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .icon-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .icon-grid.list-view .icon-card {
+            display: flex;
+            align-items: center;
+            text-align: left;
+            padding: 1rem;
+        }
+
+        .icon-preview {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            transition: transform 0.2s;
+        }
+
+        .icon-card:hover .icon-preview {
+            transform: scale(1.1);
+        }
+
+        .icon-grid.list-view .icon-preview {
+            font-size: 1.5rem;
+            margin-bottom: 0;
+            margin-right: 1rem;
+        }
+
+        .icon-name {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .icon-grid.list-view .icon-name {
+            flex: 1;
+        }
+
+        .icon-actions {
+            display: flex;
+            gap: 0.25rem;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .icon-card:hover .icon-actions {
+            opacity: 1;
+        }
+
+        .icon-action-btn {
+            padding: 0.25rem 0.5rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text-muted);
+            font-size: 0.625rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .icon-action-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .icon-detail-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-detail-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-icon-preview {
+            text-align: center;
+            font-size: 6rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .modal-icon-name {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-icon-category {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .code-block {
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .code-label {
+            font-size: 0.625rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .code-content {
+            font-family: 'Consolas', monospace;
+            font-size: 0.875rem;
+            color: var(--accent-2);
+            word-break: break-all;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .size-btn {
+            flex: 1;
+            padding: 0.75rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .size-btn:hover {
+            border-color: var(--primary);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .no-results-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .page-btn {
+            padding: 0.5rem 0.75rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .page-btn:hover:not(.active) {
+            border-color: var(--primary);
+        }
+
+        .page-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        @media (max-width: 1024px) {
+            .app-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto 1fr;
+            }
+            
+            .sidebar {
+                max-height: 200px;
+            }
+            
+            .search-container {
+                margin: 0 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .icon-grid {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            }
+            
+            .icon-card {
+                padding: 1rem;
+            }
+            
+            .icon-preview {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🎨</div>
+                <div class="logo-text">
+                    <h1>Icon Library</h1>
+                    <p>Searchable Icon Browser</p>
+                </div>
+            </div>
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search icons..." oninput="searchIcons()">
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="randomIcon()">🎲 Random</button>
+                <button class="btn btn-primary" onclick="exportSelected()">📤 Export</button>
+            </div>
+        </header>
+
+        <aside class="sidebar">
+            <h3 class="sidebar-title">Categories</h3>
+            <div class="category-list" id="categoryList">
+                <!-- Categories will be populated here -->
+            </div>
+
+            <h3 class="sidebar-title" style="margin-top: 2rem">Quick Filters</h3>
+            <div class="category-list">
+                <div class="category-item" onclick="filterByTag('popular')">
+                    <span class="category-icon">🔥</span>
+                    <span class="category-name">Popular</span>
+                </div>
+                <div class="category-item" onclick="filterByTag('new')">
+                    <span class="category-icon">✨</span>
+                    <span class="category-name">New</span>
+                </div>
+                <div class="category-item" onclick="filterByTag('trending')">
+                    <span class="category-icon">📈</span>
+                    <span class="category-name">Trending</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="toolbar">
+                <div class="result-count">
+                    Showing <span id="resultCount">0</span> icons
+                </div>
+                <div class="view-toggle">
+                    <button class="view-btn active" onclick="setView('grid')" id="gridViewBtn">⊞</button>
+                    <button class="view-btn" onclick="setView('list')" id="listViewBtn">☰</button>
+                </div>
+            </div>
+
+            <div class="icon-grid" id="iconGrid">
+                <!-- Icons will be populated here -->
+            </div>
+
+            <div class="no-results" id="noResults" style="display: none;">
+                <div class="no-results-icon">🔍</div>
+                <h3>No Icons Found</h3>
+                <p>Try a different search term or category</p>
+            </div>
+
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be added here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Icon Detail Modal -->
+    <div class="icon-detail-modal" id="iconModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Icon Details</h2>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-icon-preview" id="modalIconPreview">🎨</div>
+            <div class="modal-icon-name" id="modalIconName">icon-name</div>
+            <div class="modal-icon-category" id="modalIconCategory">Category</div>
+            
+            <div class="code-block">
+                <div class="code-label">Unicode</div>
+                <div class="code-content" id="modalUnicode">U+1F3A8</div>
+            </div>
+            
+            <div class="code-block">
+                <div class="code-label">HTML Entity</div>
+                <div class="code-content" id="modalHtmlEntity">🎨</div>
+            </div>
+            
+            <div class="size-options">
+                <button class="size-btn" onclick="copySize(24)">24px</button>
+                <button class="size-btn" onclick="copySize(32)">32px</button>
+                <button class="size-btn" onclick="copySize(48)">48px</button>
+                <button class="size-btn" onclick="copySize(64)">64px</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Icon data
+        const icons = [
+            // UI Icons
+            { emoji: '🔍', name: 'search', category: 'ui', tags: ['popular', 'trending'] },
+            { emoji: '⚙️', name: 'settings', category: 'ui', tags: ['popular'] },
+            { emoji: '🔔', name: 'notification', category: 'ui', tags: ['popular', 'trending'] },
+            { emoji: '👤', name: 'user', category: 'ui', tags: ['popular'] },
+            { emoji: '🏠', name: 'home', category: 'ui', tags: ['popular'] },
+            { emoji: '📧', name: 'email', category: 'ui', tags: ['popular'] },
+            { emoji: '❤️', name: 'heart', category: 'ui', tags: ['popular', 'trending'] },
+            { emoji: '⭐', name: 'star', category: 'ui', tags: ['popular'] },
+            { emoji: '💬', name: 'chat', category: 'ui', tags: ['popular', 'new'] },
+            { emoji: '📋', name: 'clipboard', category: 'ui', tags: [] },
+            { emoji: '📎', name: 'attachment', category: 'ui', tags: [] },
+            { emoji: '🔗', name: 'link', category: 'ui', tags: [] },
+            { emoji: '🔒', name: 'lock', category: 'ui', tags: [] },
+            { emoji: '🔓', name: 'unlock', category: 'ui', tags: [] },
+            { emoji: '👁️', name: 'eye', category: 'ui', tags: [] },
+            
+            // Actions
+            { emoji: '➕', name: 'add', category: 'actions', tags: ['popular'] },
+            { emoji: '➖', name: 'remove', category: 'actions', tags: [] },
+            { emoji: '✏️', name: 'edit', category: 'actions', tags: ['popular'] },
+            { emoji: '🗑️', name: 'delete', category: 'actions', tags: ['popular'] },
+            { emoji: '💾', name: 'save', category: 'actions', tags: [] },
+            { emoji: '📤', name: 'upload', category: 'actions', tags: [] },
+            { emoji: '📥', name: 'download', category: 'actions', tags: [] },
+            { emoji: '🔄', name: 'refresh', category: 'actions', tags: [] },
+            { emoji: '▶️', name: 'play', category: 'actions', tags: [] },
+            { emoji: '⏸️', name: 'pause', category: 'actions', tags: [] },
+            { emoji: '⏹️', name: 'stop', category: 'actions', tags: [] },
+            { emoji: '⏭️', name: 'next', category: 'actions', tags: [] },
+            { emoji: '⏮️', name: 'previous', category: 'actions', tags: [] },
+            
+            // Media
+            { emoji: '📷', name: 'camera', category: 'media', tags: ['popular'] },
+            { emoji: '🎬', name: 'movie', category: 'media', tags: [] },
+            { emoji: '🎵', name: 'music', category: 'media', tags: ['popular'] },
+            { emoji: '🎙️', name: 'microphone', category: 'media', tags: [] },
+            { emoji: '🎧', name: 'headphones', category: 'media', tags: [] },
+            { emoji: '📺', name: 'tv', category: 'media', tags: [] },
+            { emoji: '📻', name: 'radio', category: 'media', tags: [] },
+            { emoji: '🖼️', name: 'image', category: 'media', tags: [] },
+            
+            // Files
+            { emoji: '📁', name: 'folder', category: 'files', tags: ['popular'] },
+            { emoji: '📄', name: 'document', category: 'files', tags: [] },
+            { emoji: '📊', name: 'chart', category: 'files', tags: [] },
+            { emoji: '📝', name: 'note', category: 'files', tags: [] },
+            { emoji: '📌', name: 'pin', category: 'files', tags: [] },
+            { emoji: '📅', name: 'calendar', category: 'files', tags: ['popular'] },
+            
+            // Communication
+            { emoji: '📱', name: 'phone', category: 'communication', tags: ['popular'] },
+            { emoji: '💬', name: 'message', category: 'communication', tags: ['popular'] },
+            { emoji: '📢', name: 'announcement', category: 'communication', tags: [] },
+            { emoji: '📣', name: 'megaphone', category: 'communication', tags: [] },
+            { emoji: '💌', name: 'love-letter', category: 'communication', tags: [] },
+            { emoji: '📪', name: 'mailbox', category: 'communication', tags: [] },
+            
+            // Nature
+            { emoji: '☀️', name: 'sun', category: 'nature', tags: ['popular'] },
+            { emoji: '🌙', name: 'moon', category: 'nature', tags: ['popular'] },
+            { emoji: '⭐', name: 'star', category: 'nature', tags: [] },
+            { emoji: '🌈', name: 'rainbow', category: 'nature', tags: ['popular', 'trending'] },
+            { emoji: '☁️', name: 'cloud', category: 'nature', tags: [] },
+            { emoji: '🌊', name: 'wave', category: 'nature', tags: [] },
+            { emoji: '🌲', name: 'tree', category: 'nature', tags: [] },
+            { emoji: '🌸', name: 'flower', category: 'nature', tags: ['popular'] },
+            { emoji: '🍀', name: 'clover', category: 'nature', tags: [] },
+            { emoji: '🌙', name: 'crescent', category: 'nature', tags: [] },
+            
+            // Food
+            { emoji: '🍎', name: 'apple', category: 'food', tags: [] },
+            { emoji: '🍕', name: 'pizza', category: 'food', tags: ['popular'] },
+            { emoji: '☕', name: 'coffee', category: 'food', tags: ['popular', 'trending'] },
+            { emoji: '🍺', name: 'beer', category: 'food', tags: [] },
+            { emoji: '🎂', name: 'cake', category: 'food', tags: [] },
+            { emoji: '🍪', name: 'cookie', category: 'food', tags: [] },
+            
+            // Travel
+            { emoji: '✈️', name: 'airplane', category: 'travel', tags: ['popular'] },
+            { emoji: '🚗', name: 'car', category: 'travel', tags: ['popular'] },
+            { emoji: '🚂', name: 'train', category: 'travel', tags: [] },
+            { emoji: '🚢', name: 'ship', category: 'travel', tags: [] },
+            { emoji: '🗺️', name: 'map', category: 'travel', tags: [] },
+            { emoji: '📍', name: 'location', category: 'travel', tags: ['popular'] },
+            { emoji: '🏖️', name: 'beach', category: 'travel', tags: [] },
+            { emoji: '⛰️', name: 'mountain', category: 'travel', tags: [] },
+            
+            // Technology
+            { emoji: '💻', name: 'laptop', category: 'technology', tags: ['popular'] },
+            { emoji: '🖥️', name: 'desktop', category: 'technology', tags: [] },
+            { emoji: '⌨️', name: 'keyboard', category: 'technology', tags: [] },
+            { emoji: '🖱️', name: 'mouse', category: 'technology', tags: [] },
+            { emoji: '💾', name: 'floppy', category: 'technology', tags: [] },
+            { emoji: '💿', name: 'cd', category: 'technology', tags: [] },
+            { emoji: '🔌', name: 'plug', category: 'technology', tags: [] },
+            { emoji: '📶', name: 'signal', category: 'technology', tags: [] },
+            
+            // Sports
+            { emoji: '⚽', name: 'soccer', category: 'sports', tags: ['popular'] },
+            { emoji: '🏀', name: 'basketball', category: 'sports', tags: [] },
+            { emoji: '🎾', name: 'tennis', category: 'sports', tags: [] },
+            { emoji: '⚾', name: 'baseball', category: 'sports', tags: [] },
+            { emoji: '🏈', name: 'football', category: 'sports', tags: [] },
+            { emoji: '🏆', name: 'trophy', category: 'sports', tags: ['popular'] },
+            { emoji: '🥇', name: 'gold-medal', category: 'sports', tags: [] },
+            
+            // Emotions
+            { emoji: '😀', name: 'happy', category: 'emotions', tags: ['popular'] },
+            { emoji: '😢', name: 'sad', category: 'emotions', tags: [] },
+            { emoji: '😎', name: 'cool', category: 'emotions', tags: [] },
+            { emoji: '🤔', name: 'thinking', category: 'emotions', tags: ['popular', 'trending'] },
+            { emoji: '😍', name: 'love', category: 'emotions', tags: [] },
+            { emoji: '🎉', name: 'celebrate', category: 'emotions', tags: ['popular'] },
+            { emoji: '🔥', name: 'fire', category: 'emotions', tags: ['popular', 'trending'] },
+            { emoji: '💯', name: 'hundred', category: 'emotions', tags: ['popular'] },
+            { emoji: '👍', name: 'thumbs-up', category: 'emotions', tags: ['popular'] },
+            { emoji: '👎', name: 'thumbs-down', category: 'emotions', tags: [] }
+        ];
+
+        let filteredIcons = [...icons];
+        let selectedCategory = 'all';
+        let currentView = 'grid';
+        let currentPage = 1;
+        const iconsPerPage = 48;
+        let selectedIcon = null;
+
+        // Get categories
+        const categories = ['all', ...new Set(icons.map(i => i.category))];
+
+        function initialize() {
+            renderCategories();
+            renderIcons();
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categoryList');
+            container.innerHTML = categories.map(cat => {
+                const count = cat === 'all' ? icons.length : icons.filter(i => i.category === cat).length;
+                const icon = getCategoryIcon(cat);
+                return `
+                    <div class="category-item ${selectedCategory === cat ? 'active' : ''}" 
+                         onclick="selectCategory('${cat}')">
+                        <span class="category-icon">${icon}</span>
+                        <span class="category-name">${cat.charAt(0).toUpperCase() + cat.slice(1)}</span>
+                        <span class="category-count">${count}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getCategoryIcon(category) {
+            const icons = {
+                all: '📁',
+                ui: '🎨',
+                actions: '⚡',
+                media: '🎬',
+                files: '📄',
+                communication: '💬',
+                nature: '🌿',
+                food: '🍕',
+                travel: '✈️',
+                technology: '💻',
+                sports: '⚽',
+                emotions: '😀'
+            };
+            return icons[category] || '📁';
+        }
+
+        function selectCategory(category) {
+            selectedCategory = category;
+            currentPage = 1;
+            renderCategories();
+            filterIcons();
+        }
+
+        function filterByTag(tag) {
+            filteredIcons = icons.filter(i => i.tags.includes(tag));
+            document.getElementById('resultCount').textContent = filteredIcons.length;
+            renderIcons();
+        }
+
+        function searchIcons() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            filterIcons(query);
+        }
+
+        function filterIcons(query = '') {
+            filteredIcons = icons.filter(icon => {
+                const matchesCategory = selectedCategory === 'all' || icon.category === selectedCategory;
+                const matchesQuery = !query || 
+                    icon.name.toLowerCase().includes(query) || 
+                    icon.category.toLowerCase().includes(query) ||
+                    icon.tags.some(t => t.includes(query));
+                return matchesCategory && matchesQuery;
+            });
+            
+            document.getElementById('resultCount').textContent = filteredIcons.length;
+            renderIcons();
+        }
+
+        function renderIcons() {
+            const container = document.getElementById('iconGrid');
+            const noResults = document.getElementById('noResults');
+            
+            const start = (currentPage - 1) * iconsPerPage;
+            const end = start + iconsPerPage;
+            const pageIcons = filteredIcons.slice(start, end);
+            
+            if (pageIcons.length === 0) {
+                container.style.display = 'none';
+                noResults.style.display = 'block';
+                document.getElementById('pagination').innerHTML = '';
+                return;
+            }
+            
+            container.style.display = 'grid';
+            noResults.style.display = 'none';
+            
+            container.innerHTML = pageIcons.map(icon => `
+                <div class="icon-card" onclick="showIconDetail('${icon.emoji}', '${icon.name}', '${icon.category}')">
+                    <div class="icon-preview">${icon.emoji}</div>
+                    <div class="icon-name">${icon.name}</div>
+                    <div class="icon-actions">
+                        <button class="icon-action-btn" onclick="event.stopPropagation(); copyIcon('${icon.emoji}')">Copy</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            renderPagination();
+        }
+
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredIcons.length / iconsPerPage);
+            const container = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            let html = '';
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+            }
+            container.innerHTML = html;
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            renderIcons();
+        }
+
+        function setView(view) {
+            currentView = view;
+            const container = document.getElementById('iconGrid');
+            const gridBtn = document.getElementById('gridViewBtn');
+            const listBtn = document.getElementById('listViewBtn');
+            
+            if (view === 'grid') {
+                container.classList.remove('list-view');
+                gridBtn.classList.add('active');
+                listBtn.classList.remove('active');
+            } else {
+                container.classList.add('list-view');
+                listBtn.classList.add('active');
+                gridBtn.classList.remove('active');
+            }
+        }
+
+        function showIconDetail(emoji, name, category) {
+            selectedIcon = { emoji, name, category };
+            
+            document.getElementById('modalIconPreview').textContent = emoji;
+            document.getElementById('modalIconName').textContent = name;
+            document.getElementById('modalIconCategory').textContent = category.charAt(0).toUpperCase() + category.slice(1);
+            document.getElementById('modalUnicode').textContent = `U+${emoji.codePointAt(0).toString(16).toUpperCase()}`;
+            document.getElementById('modalHtmlEntity').textContent = emoji;
+            
+            document.getElementById('iconModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('iconModal').classList.remove('active');
+        }
+
+        function copyIcon(emoji) {
+            navigator.clipboard.writeText(emoji);
+            showToast('Icon copied!');
+        }
+
+        function copySize(size) {
+            if (selectedIcon) {
+                const text = `${selectedIcon.emoji} (${size}px)`;
+                navigator.clipboard.writeText(selectedIcon.emoji);
+                showToast(`Copied at ${size}px size reference`);
+            }
+        }
+
+        function randomIcon() {
+            const random = icons[Math.floor(Math.random() * icons.length)];
+            showIconDetail(random.emoji, random.name, random.category);
+        }
+
+        function exportSelected() {
+            const data = {
+                icons: filteredIcons.map(i => ({
+                    emoji: i.emoji,
+                    name: i.name,
+                    category: i.category
+                })),
+                count: filteredIcons.length,
+                exportedAt: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'icons-export.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 2rem;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--primary);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                font-weight: 500;
+                z-index: 2000;
+                animation: fadeIn 0.3s ease;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 2000);
+        }
+
+        // Close modal on outside click
+        document.getElementById('iconModal').addEventListener('click', (e) => {
+            if (e.target.classList.contains('icon-detail-modal')) {
+                closeModal();
+            }
+        });
+
+        // Initialize
+        initialize();
+    </script>
+</body>
+</html>
